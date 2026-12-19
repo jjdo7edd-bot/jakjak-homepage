@@ -166,6 +166,18 @@
   function isSvg(file) { return file.type === 'image/svg+xml' || /\.svg$/i.test(file.name); }
   function isGif(file) { return file.type === 'image/gif' || /\.gif$/i.test(file.name); }
   var GIF_MAX_MB = 20;
+  /* 동영상: 가볍게 쓰도록 MP4·WebM만, 10MB까지 받아요 (iPhone .mov는 브라우저마다 재생이 안 될 수 있어요) */
+  function isVideo(file) { return /^video\/(mp4|webm)$/.test(file.type) || /\.(mp4|webm|m4v)$/i.test(file.name); }
+  function isMov(file) { return file.type === 'video/quicktime' || /\.mov$/i.test(file.name); }
+  var VIDEO_MAX_MB = 10;
+  function isVideoPath(p) { return /\.(mp4|webm)(\?|$)/i.test(p || ''); }
+  /* 사진 또는 동영상 태그를 만들어요. 동영상은 소리 없이 자동 반복 재생돼요. */
+  function mediaTag(path, alt, style, lazy) {
+    if (isVideoPath(path)) {
+      return '<video src="' + esc(imgSrc(path)) + '" muted loop autoplay playsinline preload="' + (lazy ? 'metadata' : 'auto') + '" aria-label="' + esc(alt) + '"' + (style ? ' style="' + style + '"' : '') + '></video>';
+    }
+    return '<img src="' + esc(imgSrc(path)) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy" decoding="async"' : '') + (style ? ' style="' + style + '"' : '') + '>';
+  }
   function putFile(path, b64, message) {
     return api('PUT', 'contents/' + path, { message: message, branch: BRANCH, content: b64 }).then(function (r) {
       if (!r.ok) return r.json().then(function (e) { throw new Error('이미지 업로드 실패: ' + (e.message || r.status)); });
@@ -174,12 +186,13 @@
   }
   /* 결과: { path: 원본 경로, thumbB64: 목록용 작은 사진 데이터(SVG는 없음) } */
   function uploadImage(file) {
-    var svg = isSvg(file), gif = isGif(file);
+    var svg = isSvg(file), gif = isGif(file), video = isVideo(file);
     var base = 'assets/works/' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
     /* SVG는 벡터 그대로, GIF는 움직임이 살아 있도록 원본 그대로 저장해요. 나머지는 고화질 JPG로 저장해요. */
-    if (svg || gif) {
+    if (svg || gif || video) {
       lastImageSize = null;
-      return readAsBase64(file).then(function (b64) { return putFile(base + (svg ? '.svg' : '.gif'), b64, 'Add work image'); })
+      var ext = svg ? '.svg' : gif ? '.gif' : (/\.webm$/i.test(file.name) || file.type === 'video/webm' ? '.webm' : '.mp4');
+      return readAsBase64(file).then(function (b64) { return putFile(base + ext, b64, video ? 'Add work video' : 'Add work image'); })
         .then(function (path) { return { path: path, thumbB64: null }; });
     }
     return makeJpegs(file).then(function (j) {
@@ -188,7 +201,7 @@
   }
   /* 이미 올라가 있는 대표 사진으로 목록용 사진을 만들어요 (예전에 올린 작품용). 실패해도 저장은 계속돼요. */
   function thumbFromExisting(path) {
-    if (!path || /\.(svg|gif)$/i.test(path) || /^https?:/.test(path)) return Promise.resolve(null);
+    if (!path || /\.(svg|gif|mp4|webm)$/i.test(path) || /^https?:/.test(path)) return Promise.resolve(null);
     var url = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + path + '?t=' + Date.now();
     return loadImage(url, true).then(function (img) {
       return putFile(path.replace(/\.jpe?g$/i, '') + '-t.jpg', scaleToJpeg(img, THUMB_MAX, 0.85), 'Add work thumbnail');
@@ -216,7 +229,7 @@
   function tileHTML(w, idx) {
     var whole = w.fit === 'contain';
     var img = w.image
-      ? '<img src="' + esc(imgSrc(w.thumb || w.image)) + '" alt="' + esc(w.title) + '" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:' + (whole ? 'contain' : 'cover') + ';display:block">'
+      ? mediaTag(w.thumb || w.image, w.title, 'position:absolute;inset:0;width:100%;height:100%;object-fit:' + (whole ? 'contain' : 'cover') + ';display:block', true)
       : '<span style="display:flex;flex-direction:column;align-items:center;gap:8px">' + "<svg width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='#C8C8C8' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' role='img' aria-label='작업 이미지 자리'><rect x='3' y='4' width='18' height='16' rx='2'></rect><circle cx='9' cy='10' r='1.8'></circle><path d='M21 16.5 15.5 11 6 20'></path></svg>" + '<span style="font-size:10px;letter-spacing:0.04em;color:#BDBDBD">2400 × 3000px</span></span>';
     var admin = isAdmin
       ? '<div class="work-admin"><button type="button" data-act="left" data-i="' + idx + '" aria-label="앞으로">&larr;</button>' +
@@ -286,11 +299,11 @@
     cur.i = Math.max(0, Math.min(cur.imgs.length - 1, i));
     var n = cur.imgs.length;
     box.innerHTML =
-      '<div class="jj-modal-img-inner' + (cur.whole ? ' is-whole' : '') + '"><img src="' + esc(imgSrc(cur.imgs[cur.i])) + '" alt="' + esc(cur.title) + (n > 1 ? ' (' + (cur.i + 1) + '/' + n + ')' : '') + '"></div>' +
+      '<div class="jj-modal-img-inner' + (cur.whole ? ' is-whole' : '') + '">' + mediaTag(cur.imgs[cur.i], cur.title + (n > 1 ? ' (' + (cur.i + 1) + '/' + n + ')' : ''), '', false) + '</div>' +
       (n > 1 && cur.i > 0 ? ARROW('prev') : '') +
       (n > 1 && cur.i < n - 1 ? ARROW('next') : '');
     /* 다음 사진 미리 불러오기 */
-    if (cur.i + 1 < n) { var pre = new Image(); pre.src = imgSrc(cur.imgs[cur.i + 1]); }
+    if (cur.i + 1 < n && !isVideoPath(cur.imgs[cur.i + 1])) { var pre = new Image(); pre.src = imgSrc(cur.imgs[cur.i + 1]); }
   }
   /* 설명 속 주소(https://…, www.…)를 눌러서 열 수 있는 링크로 바꿔요. 글자는 그대로 안전하게 넣어요. */
   var URL_RE = /((?:https?:\/\/|www\.)[^\s<>"'()]+[^\s<>"'().,!?;:])/gi;
@@ -557,10 +570,10 @@
     form.innerHTML =
       '<form class="jj-form" novalidate>' +
       '<h2 class="jj-form-title">작품 추가</h2>' +
-      '<div class="jj-form-images"><span>사진 (최대 4장 · 1번이 대표 사진)</span><span style="font-size:11px;color:#8A8A8A">권장 크기 2400 × 3000px (최소 1200 × 1500px) · JPG·PNG·SVG·GIF (GIF는 움직임 그대로, ' + GIF_MAX_MB + 'MB까지)</span>' +
+      '<div class="jj-form-images"><span>사진·동영상 (최대 4개 · 1번이 대표)</span><span style="font-size:11px;color:#8A8A8A">권장 크기 2400 × 3000px (최소 1200 × 1500px) · JPG·PNG·SVG·GIF (GIF는 움직임 그대로, ' + GIF_MAX_MB + 'MB까지)<br>동영상 MP4 ' + VIDEO_MAX_MB + 'MB까지 · 5~10초 · 가로 1080px 이하 · 소리 없이 반복 재생돼요</span>' +
       [1, 2, 3, 4].map(function (n) {
         return '<div class="jj-slot" data-slot="' + (n - 1) + '"><span class="jj-slot-no">' + n + '</span><span class="jj-slot-thumb"></span>' +
-          '<input type="file" name="image' + n + '" accept="image/*,.svg,.gif" aria-label="사진 ' + n + '">' +
+          '<input type="file" name="image' + n + '" accept="image/*,.svg,.gif,video/mp4,video/webm,.mp4,.webm" aria-label="사진 ' + n + '">' +
           '<label class="jj-slot-del"><input type="checkbox" name="del' + n + '"> 지우기</label></div>';
       }).join('') + '</div>' +
       '<label>제목 <input type="text" name="title" required></label>' +
@@ -589,7 +602,7 @@
     var olds = i >= 0 ? imagesOf(works[i]) : [];
     form.querySelectorAll('.jj-slot').forEach(function (slot, k) {
       var th = slot.querySelector('.jj-slot-thumb');
-      th.innerHTML = olds[k] ? '<img src="' + esc(imgSrc(olds[k])) + '" alt="">' : '';
+      th.innerHTML = olds[k] ? mediaTag(olds[k], '', '', true) : '';
       slot.querySelector('.jj-slot-del').hidden = !olds[k];
     });
     if (i >= 0) {
@@ -617,6 +630,10 @@
     });
     var willHave = slots.some(function (x) { return x.file || (x.old && !x.del); });
     if (!willHave) { st.textContent = '사진을 한 장 이상 올려 주세요.'; return; }
+    var movs = slots.filter(function (x) { return x.file && isMov(x.file); });
+    if (movs.length) { st.textContent = 'MOV 파일은 브라우저에 따라 재생이 안 돼요. MP4로 바꿔서 올려 주세요. (' + movs.map(function (x) { return x.file.name; }).join(', ') + ')'; return; }
+    var bigVid = slots.filter(function (x) { return x.file && isVideo(x.file) && x.file.size > VIDEO_MAX_MB * 1024 * 1024; });
+    if (bigVid.length) { st.textContent = '동영상은 ' + VIDEO_MAX_MB + 'MB까지 올릴 수 있어요. 길이를 줄이거나 화질을 낮춰 주세요. (' + bigVid.map(function (x) { return x.file.name + ' ' + (x.file.size / 1048576).toFixed(1) + 'MB'; }).join(', ') + ')'; return; }
     var bigGif = slots.filter(function (x) { return x.file && isGif(x.file) && x.file.size > GIF_MAX_MB * 1024 * 1024; });
     if (bigGif.length) { st.textContent = 'GIF는 ' + GIF_MAX_MB + 'MB까지 올릴 수 있어요. (' + bigGif.map(function (x) { return x.file.name + ' ' + (x.file.size / 1048576).toFixed(1) + 'MB'; }).join(', ') + ')'; return; }
     var btn = form.querySelector('.jj-submit');
