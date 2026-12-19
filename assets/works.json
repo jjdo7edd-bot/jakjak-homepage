@@ -1,6 +1,21 @@
 {
   "works": [
     {
+      "id": "1797689786626",
+      "title": "책표지&편집",
+      "year": "",
+      "image": "assets/works/1797689775079-xyi6.jpg",
+      "images": [
+        "assets/works/1797689775079-xyi6.jpg",
+        "assets/works/1797689778269-x9xa.jpg",
+        "assets/works/1797689780103-tw8w.jpg",
+        "assets/works/1797689782804-y2dt.jpg"
+      ],
+      "fit": "cover",
+      "description": "",
+      "thumb": "assets/works/1797689775079-xyi6-t.jpg"
+    },
+    {
       "id": "1795790101531",
       "title": "너글너글워크숍",
       "year": "Branding",
