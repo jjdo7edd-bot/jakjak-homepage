@@ -9,7 +9,7 @@
         "assets/works/1797690463129-y2z0.jpg",
         "assets/works/1797690465416-yy8t.jpg"
       ],
-      "fit": "cover",
+      "fit": "contain",
       "description": "기획, 제작",
       "thumb": "assets/works/1797690463129-y2z0-t.jpg"
     },
