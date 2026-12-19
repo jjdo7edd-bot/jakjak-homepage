@@ -57,6 +57,7 @@ img{max-width:100%}
 .jj-modal-text h2{margin:0;font-size:14px;font-weight:400;color:#FF4500}
 .jj-modal-year{margin:0 0 14px;font-size:11px;color:#8A8A8A}
 .jj-modal-body{font-size:11px;font-weight:300;line-height:1.8;color:#767676;white-space:pre-line}
+.jj-modal-body a.jj-modal-link{color:#FF4500;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 @media (max-width:640px){.jj-modal-box{flex-direction:column;height:auto;max-height:calc(100vh - 48px)}.jj-modal-img{flex:0 0 auto;aspect-ratio:4 / 3;padding:32px 32px 0}.jj-modal-text{padding:24px 20px}}
 .jj-form{width:420px;max-width:100%;max-height:calc(100vh - 48px);overflow-y:auto;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:14px;font-size:12px}
 .jj-form h2{margin:0 0 4px;font-size:15px;font-weight:400;color:#FF4500}
