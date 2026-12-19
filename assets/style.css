@@ -51,6 +51,8 @@ img{max-width:100%}
 .jj-modal-next{right:3px}
 .jj-modal-img-inner{flex:1 1 auto;min-width:0;background:rgba(237,230,218,.5);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .jj-modal-img-inner img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;cursor:zoom-in}
+.jj-modal-img-inner video{width:100%;height:100%;object-fit:cover;display:block}
+.jj-modal-img-inner.is-whole video{object-fit:contain}
 .jj-modal-img-inner.is-whole{background:#FFFFFF}
 .jj-modal-img-inner.is-whole img{object-fit:contain}
 .jj-modal-text{flex:1 1 auto;min-width:0;padding:40px 28px 28px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
@@ -73,7 +75,7 @@ img{max-width:100%}
 .jj-slot{display:flex;align-items:center;gap:8px;font-size:11px}
 .jj-slot-no{width:14px;color:#FF4500}
 .jj-slot-thumb{width:36px;height:45px;flex:0 0 36px;background:rgba(237,230,218,.5);overflow:hidden}
-.jj-slot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.jj-slot-thumb img,.jj-slot-thumb video{width:100%;height:100%;object-fit:cover;display:block}
 .jj-slot input[type=file]{flex:1 1 auto;min-width:0;font-size:11px}
 .jj-form .jj-slot-del{flex-direction:row;align-items:center;gap:4px;white-space:nowrap;color:#8A8A8A}
 .jj-slot-del[hidden]{display:none}
