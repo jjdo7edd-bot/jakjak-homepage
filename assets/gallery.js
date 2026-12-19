@@ -292,13 +292,32 @@
     /* 다음 사진 미리 불러오기 */
     if (cur.i + 1 < n) { var pre = new Image(); pre.src = imgSrc(cur.imgs[cur.i + 1]); }
   }
+  /* 설명 속 주소(https://…, www.…)를 눌러서 열 수 있는 링크로 바꿔요. 글자는 그대로 안전하게 넣어요. */
+  var URL_RE = /((?:https?:\/\/|www\.)[^\s<>"'()]+[^\s<>"'().,!?;:])/gi;
+  function setLinkedText(el, text) {
+    el.textContent = '';
+    var last = 0, m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text))) {
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement('a');
+      a.href = /^www\./i.test(m[0]) ? 'https://' + m[0] : m[0];
+      a.textContent = m[0];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'jj-modal-link';
+      el.appendChild(a);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+  }
   function openWork(w) {
     lastFocus = document.activeElement;
     cur = { imgs: imagesOf(w), i: 0, title: w.title || '', whole: w.fit === 'contain' };
     showSlide(0);
     modal.querySelector('h2').textContent = w.title || '';
     modal.querySelector('.jj-modal-year').textContent = w.year || '';
-    modal.querySelector('.jj-modal-body').textContent = w.description || '';
+    setLinkedText(modal.querySelector('.jj-modal-body'), w.description || '');
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     modal.querySelector('.jj-modal-close').focus();
