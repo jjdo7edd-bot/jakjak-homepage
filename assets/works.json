@@ -1,17 +1,6 @@
 {
   "works": [
     {
-      "id": "1797745711320",
-      "title": "리스팩트 홈페이지",
-      "year": "",
-      "image": "assets/works/1797745708834-nwus.mp4",
-      "images": [
-        "assets/works/1797745708834-nwus.mp4"
-      ],
-      "fit": "contain",
-      "description": "자동차 운용리스/장기렌트 전문 업체\n여신금융협회 등록 \n\nhttps://www.leasefact.co.kr"
-    },
-    {
       "id": "1797690469055",
       "title": "마인드스탠드 홈페이지",
       "year": "2026.12",
@@ -23,6 +12,17 @@
       ],
       "fit": "contain",
       "description": "홈페이지 개편 기획 및 제작\n\n당신의 마음 곁에 서서, \n당신 안의 작은 불빛을 함께 찾아가는 곳.\n마인드스탠드 심리상담연구소\n\n분당구 \n\nhttps://www.mindstand.co.kr"
+    },
+    {
+      "id": "1797745711320",
+      "title": "리스팩트 홈페이지",
+      "year": "",
+      "image": "assets/works/1797745708834-nwus.mp4",
+      "images": [
+        "assets/works/1797745708834-nwus.mp4"
+      ],
+      "fit": "contain",
+      "description": "자동차 운용리스/장기렌트 전문 업체\n여신금융협회 등록 \n\nhttps://www.leasefact.co.kr"
     },
     {
       "id": "1795615339718",
