@@ -8,7 +8,7 @@
       "images": [
         "assets/works/1797744919028-8sbz.jpg"
       ],
-      "fit": "cover",
+      "fit": "contain",
       "description": "용인특례시 마을연구 및 기록사업의 일환으로 용인문화원 마을별 향토문화 총서 편찬사업 도서 편집 및 디자인",
       "thumb": "assets/works/1797744919028-8sbz-t.jpg"
     },
