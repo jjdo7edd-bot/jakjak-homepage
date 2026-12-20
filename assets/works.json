@@ -1,6 +1,18 @@
 {
   "works": [
     {
+      "id": "1797744923178",
+      "title": "용인문화원 마을지 시리즈",
+      "year": "2017~ 현재",
+      "image": "assets/works/1797744919028-8sbz.jpg",
+      "images": [
+        "assets/works/1797744919028-8sbz.jpg"
+      ],
+      "fit": "cover",
+      "description": "용인특례시 마을연구 및 기록사업의 일환으로 용인문화원 마을별 향토문화 총서 편찬사업 도서 편집 및 디자인",
+      "thumb": "assets/works/1797744919028-8sbz-t.jpg"
+    },
+    {
       "id": "1797690469055",
       "title": "마인드스탠드 홈페이지",
       "year": "2026.12",
