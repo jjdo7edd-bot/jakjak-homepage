@@ -8,7 +8,7 @@
       "images": [
         "assets/works/1798014659998-91jc.jpg"
       ],
-      "fit": "cover",
+      "fit": "contain",
       "description": "크리스마스 음악 제작 및 플레이어 커버디자인",
       "thumb": "assets/works/1798014659998-91jc-t.jpg"
     },
