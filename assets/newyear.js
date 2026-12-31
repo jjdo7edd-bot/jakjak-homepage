@@ -21,9 +21,9 @@
   + '@keyframes jjNyShadow{0%,50%,100%{transform:scaleX(1);opacity:1}25%{transform:scaleX(.82);opacity:.6}75%{transform:scaleX(.9);opacity:.8}}'
   + '@keyframes jjNyPop{0%{opacity:0;transform:translateY(8px) scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scale(1)}}'
   + '.jj-ny-body{padding:22px 26px 30px}'
-  + '.jj-ny-title{font-family:KakaoBig,sans-serif;font-weight:700;font-size:22px;color:#1A1A1A;margin:0 0 10px;letter-spacing:-.01em}'
+  + '.jj-ny-title{font-family:KakaoBig,sans-serif;font-weight:700;font-size:22px;color:#FF4500;margin:0 0 10px;letter-spacing:-.01em}'
   + '.jj-ny-text{font-size:14px;line-height:1.75;color:#555;margin:0}'
-  + '.jj-ny-sign{font-size:12px;letter-spacing:.3em;color:#1A1A1A;margin:16px 0 0;padding-left:.3em}'
+  + '.jj-ny-sign{font-size:12px;letter-spacing:.3em;color:#FF4500;margin:16px 0 0;padding-left:.3em}'
   + '.jj-ny-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;background:transparent;font-size:20px;line-height:32px;color:#b08a7c;cursor:pointer;z-index:2}'
   + '@media (prefers-reduced-motion:reduce){.jj-ny-sheep,.jj-ny-shadow,.jj-ny-dot{animation:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
